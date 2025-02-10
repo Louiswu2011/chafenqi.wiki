@@ -1,1 +1,1 @@
-Welcome to the chafenqi wiki!
+欢迎来到查分器NEW的Wiki主页！
