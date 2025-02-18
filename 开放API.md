@@ -8,15 +8,15 @@
 # 公共API
 ## GET /api/resource/chunithm/song-list
 获取当前版本中二节奏歌曲列表。
-### 需要DevToken
-`否`
-### 返回格式
+### DevToken
+`不需要`
+### 返回内容
 见[结构体](https://github.com/Louiswu2011/chafenqi/blob/main/chafenqi/Struct/Chunithm/ChunithmMusicData.swift)
 # 舞萌DX API
 ## POST /api/open/maimai/basic-info
 返回用户舞萌DX基本信息。
-### 需要DevToken
-`是`
+### DevToken
+`需要`
 ### 请求体
 #### 属性
 | 字段 | 类型 | 内容 |
@@ -38,8 +38,8 @@
 * `404 Not Found`：未找到对应的用户名或QQ
 ## POST /api/open/maimai/filtered-info
 返回用户舞萌DX基本信息。
-### 需要DevToken
-`是`
+### DevToken
+`需要`
 ### 请求体
 #### 属性
 | 字段 | 类型 | 内容 |
@@ -70,6 +70,30 @@
 * `200 OK`：List\<MaimaiBestScoreDTO\>
 * `400 Bad Request`：请求体格式错误
 * `404 Not Found`：未找到对应的用户名或QQ
+## POST /api/open/maimai/user-info
+返回用户舞萌DX玩家信息。
+### DevToken
+`需要`
+### 请求体
+#### 属性
+| 字段 | 类型 | 内容 |
+|-------|------|-------------|
+| username | String | 用户名 |
+| qq | String | 绑定的QQ号 |
+#### 示例
+```json
+{
+    "username": "",
+    "qq": "1665135004"
+}
+```
+#### 注意事项
+* username和qq可二选一进行填写，但不能均为空
+### 返回内容
+* `200 OK`：MaimaiPlayerInfoDTO
+* `400 Bad Request`：请求体格式错误
+* `404 Not Found`：未找到对应的用户名或QQ
+# 中二节奏 API
 # 结构体
 ## 舞萌DX
 ### OpenMaimaiBasicInfo
