@@ -33,11 +33,11 @@
 #### 注意事项
 * username和qq可二选一进行填写，但不能均为空
 ### 返回内容
-* `200 OK`：OpenMaimaiBasicInfo
+* `200 OK`：[OpenMaimaiBasicInfo](#openmaimaibasicinfo)
 * `400 Bad Request`：请求体格式错误
 * `404 Not Found`：未找到对应的用户名或QQ
 ## POST /api/open/maimai/filtered-info
-返回用户舞萌DX基本信息。
+返回用户舞萌DX筛选后信息。
 ### DevToken
 `需要`
 ### 请求体
@@ -67,7 +67,7 @@
 * 只筛选单个等级/定数时，上下限均填写同一数值即可
 * 谱面类型字段中，D为DX谱，S为标准谱
 ### 返回内容
-* `200 OK`：List\<MaimaiBestScoreDTO\>
+* `200 OK`：List\<[MaimaiBestScoreDTO](#maimaibestscoredto)\>
 * `400 Bad Request`：请求体格式错误
 * `404 Not Found`：未找到对应的用户名或QQ
 ## POST /api/open/maimai/user-info
@@ -90,10 +90,87 @@
 #### 注意事项
 * username和qq可二选一进行填写，但不能均为空
 ### 返回内容
-* `200 OK`：MaimaiPlayerInfoDTO
+* `200 OK`：[MaimaiPlayerInfoDTO](#maimaiplayerinfodto)
 * `400 Bad Request`：请求体格式错误
 * `404 Not Found`：未找到对应的用户名或QQ
 # 中二节奏 API
+## POST /api/open/chunithm/basic-info
+返回用户中二节奏基本信息。
+### DevToken
+`需要`
+### 请求体
+#### 属性
+| 字段 | 类型 | 内容 |
+|-------|------|-------------|
+| username | String | 用户名 |
+| qq | String | 绑定的QQ号 |
+#### 示例
+```json
+{
+    "username": "",
+    "qq": "1665135004"
+}
+```
+#### 注意事项
+* username和qq可二选一进行填写，但不能均为空
+### 返回内容
+* `200 OK`：[OpenChunithmBasicInfo](#openchunithmbasicinfo)
+* `400 Bad Request`：请求体格式错误
+* `404 Not Found`：未找到对应的用户名或QQ
+## POST /api/open/chunithm/filtered-info
+返回用户中二节奏筛选后信息。
+### DevToken
+`需要`
+### 请求体
+#### 属性
+| 字段 | 类型 | 内容 |
+|-------|------|-------------|
+| username | String | 用户名 |
+| qq | String | 绑定的QQ号 |
+| level | String | 需要筛选的等级上下限，用-进行分隔 |
+| diff | String | 需要筛选的难度 |
+| constant | String | 需要筛选的定数上下限，用-进行分隔 |
+#### 示例
+```json
+{
+    "username": "",
+    "qq": "1665135004",
+    "level": "14+-14+",
+    "diff": "EM",
+    "constant": "14.8-14.9"
+}
+```
+#### 注意事项
+* username和qq可二选一进行填写，但不能均为空
+* 只需提供需要筛选的字段
+* 只筛选单个等级/定数时，上下限均填写同一数值即可
+### 返回内容
+* `200 OK`：List\<[ChunithmBestScoreDTO](#chunithmbestscoredto)\>
+* `400 Bad Request`：请求体格式错误
+* `404 Not Found`：未找到对应的用户名或QQ
+## POST /api/open/chunithm/user-info
+返回用户中二节奏玩家信息。
+### DevToken
+`需要`
+### 请求体
+#### 属性
+| 字段 | 类型 | 内容 |
+|-------|------|-------------|
+| username | String | 用户名 |
+| qq | String | 绑定的QQ号 |
+#### 示例
+```json
+{
+    "username": "",
+    "qq": "1665135004"
+}
+```
+#### 注意事项
+* username和qq可二选一进行填写，但不能均为空
+### 返回内容
+* `200 OK`：[ChunithmPlayerInfoDTO](#chunithmplayerinfodto)
+* `400 Bad Request`：请求体格式错误
+* `404 Not Found`：未找到对应的用户名或QQ
 # 结构体
 ## 舞萌DX
 ### OpenMaimaiBasicInfo
@@ -104,7 +181,7 @@
 |-------|------|-------------|
 | nickname | String | 游戏内昵称 |
 | rating | String | 当前Rating |
-| records | OpenMaimaiRatingList | B35与B15 |
+| records | [OpenMaimaiRatingList](#openmaimairatinglist) | B35与B15 |
 | username | String | 用户名 |
 
 #### 示例
@@ -126,8 +203,8 @@
 
 | 字段 | 类型 | 内容 |
 |-------|----------------|-------------|
-| b35 | List\<MaimaiBestScoreDTO\> | B35 |
-| b15 | List\<MaimaiBestScoreDTO\> | B15 |
+| b35 | List\<[MaimaiBestScoreDTO](#maimaibestscoredto)\> | B35 |
+| b15 | List\<[MaimaiBestScoreDTO](#maimaibestscoredto)\> | B15 |
 
 #### 示例
 
@@ -210,5 +287,191 @@
     "gradeUrl": "https://example.com/grade/master.png",
     "playCount": 1500,
     "stats": ""
+}
+```
+## 中二节奏
+### OpenChunithmBasicInfo
+
+#### 属性
+
+| 字段 | 类型 | 内容 |
+|-------|------|-------------|
+| nickname | String | 游戏内昵称 |
+| rating | String | 当前Rating |
+| records | [OpenChunithmRatingList](#openchunithmratinglist) | B30与R10数据 |
+| username | String | 用户名 |
+
+#### 示例
+
+```json
+{
+    "nickname": "Player456",
+    "rating": "16.50",
+    "records": {
+        "b30": [...],
+        "r10": [...]
+    },
+    "username": "user456"
+}
+```
+
+### OpenChunithmRatingList
+
+#### 属性
+
+| 字段 | 类型 | 内容 |
+|-------|------|-------------|
+| b30 | List\<[ChunithmBestScoreDTO](#chunithmbestscoredto)> | B30数据 |
+| r10 | List\<[ChunithmRecentScoreDTO](#chunithmrecentscoredto)> | R10数据 |
+#### 示例
+
+```json
+{
+    "b30": [...],
+    "r10": [...]
+}
+```
+
+### ChunithmBestScoreDTO
+
+#### 属性
+
+| 字段 | 类型 | 内容 |
+|-------|------|-------------|
+| musicId | Int | 曲目唯一ID |
+| levelIndex | Int | 难度等级索引 |
+| score | Int | 得分 |
+| rankIndex | Int | 评级索引 |
+| clearStatus | String | 通关状态（clear为通关） |
+| judgeStatus | String | 判定评价（均为去空格的小写） |
+| chainStatus | String | 连击状态（均为去空格的小写） |
+| lastModified | Long | 最后更新时间戳（秒） |
+#### 示例
+
+```json
+{
+    "musicId": 54321,
+    "levelIndex": 3,
+    "score": 1009000,
+    "rankIndex": 6,
+    "clearStatus": "clear",
+    "judgeStatus": "alljustice",
+    "chainStatus": "fullchain",
+    "lastModified": 1678901300
+}
+```
+
+### ChunithmRecentScoreDTO
+
+#### 属性
+
+| 字段 | 类型 | 内容 |
+|-------|------|-------------|
+| timestamp | Long | 游玩时间戳（秒） |
+| track | Int | 游玩Track数 |
+| musicId | Int | 曲目唯一ID |
+| difficulty | String | 难度名称 |
+| score | Int | 得分 |
+| newRecord | Boolean | 是否新纪录 |
+| judgeCritical | Int | CRITICAL判定数 |
+| judgeJustice | Int | JUSTICE判定数 |
+| judgeAttack | Int | ATTACK判定数 |
+| judgeMiss | Int | MISS判定数 |
+| noteTap | String | Tap判定统计 |
+| noteHold | String | Hold判定统计 |
+| noteSlide | String | Slide判定统计 |
+| noteAir | String | Air判定统计 |
+| noteFlick | String | Flick判定统计 |
+| rankIndex | Int | 评级索引 |
+| clearStatus | String | 通关状态 |
+| judgeStatus | String | 判定评价 |
+| chainStatus | String | 连击状态 |
+#### 示例
+
+```json
+{
+    "timestamp": 1678901350,
+    "track": 2,
+    "musicId": 987,
+    "difficulty": "master",
+    "score": 1007500,
+    "newRecord": false,
+    "judgeCritical": 1150,
+    "judgeJustice": 45,
+    "judgeAttack": 8,
+    "judgeMiss": 2,
+    "noteTap": "",
+    "noteHold": "",
+    "noteSlide": "",
+    "noteAir": "",
+    "noteFlick": "",
+    "rankIndex": 5,
+    "clearStatus": "clear",
+    "judgeStatus": "fullcombo",
+    "chainStatus": ""
+}
+```
+
+### ChunithmPlayerInfoDTO
+
+#### 属性
+
+| 字段 | 类型 | 内容 |
+|-------|------|-------------|
+| timestamp | Long | 数据更新时间戳 |
+| nickname | String | 玩家昵称 |
+| level | String | 玩家等级 |
+| trophy | String | 称号 |
+| plate | String | 底板信息 |
+| dan | Int | 段位等级 |
+| ribbon | Int | 缎带等级 |
+| rating | Double | 当前Rating值 |
+| maxRating | Double | 历史最高Rating |
+| rawOverpower | Double | OP值 |
+| percentOverpower | Double | OP百分比 |
+| lastPlayedDate | Long | 最后游玩时间戳 |
+| friendCode | String | 好友代码 |
+| currentGold | Int | 当前金币数量 |
+| totalGold | Int | 累计金币数量 |
+| playCount | Int | 总游玩次数 |
+| charName | String | 角色名称 |
+| charUrl | String | 角色图片URL |
+| charRank | String | 角色等级 |
+| charExp | Double | 角色经验值 |
+| charIllust | String | 角色立绘画师名 |
+| ghostStatue | Int | 幽灵雕像数量 |
+| silverStatue | Int | 银雕像数量 |
+| goldStatue | Int | 金雕像数量 |
+| rainbowStatue | Int | 彩虹雕像数量 |
+
+#### 示例
+
+```json
+{
+    "timestamp": 1678901234,
+    "nickname": "ChuniMaster",
+    "level": "99",
+    "trophy": "aaa",
+    "plate": "",
+    "dan": 15,
+    "ribbon": 3,
+    "rating": 16.78,
+    "maxRating": 17.50,
+    "rawOverpower": 2345.6,
+    "percentOverpower": 98.7,
+    "lastPlayedDate": 1678901200,
+    "friendCode": "",
+    "currentGold": 5000,
+    "totalGold": 100000,
+    "playCount": 1500,
+    "charName": "Alice",
+    "charUrl": "https://example.com/alice.png",
+    "charRank": "12",
+    "charExp": 0,
+    "charIllust": "",
+    "ghostStatue": 0,
+    "silverStatue": 10,
+    "goldStatue": 3,
+    "rainbowStatue": 1
 }
 ```
