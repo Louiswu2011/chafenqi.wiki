@@ -298,7 +298,7 @@
 |-------|------|-------------|
 | nickname | String | 游戏内昵称 |
 | rating | String | 当前Rating |
-| records | [OpenChunithmRatingList](#openchunithmratinglist) | B30与R10数据 |
+| records | [OpenChunithmRatingList](#openchunithmratinglist) | B30与N20数据 |
 | username | String | 用户名 |
 
 #### 示例
@@ -309,7 +309,7 @@
     "rating": "16.50",
     "records": {
         "b30": [...],
-        "r10": [...]
+        "n20": [...]
     },
     "username": "user456"
 }
@@ -322,13 +322,13 @@
 | 字段 | 类型 | 内容 |
 |-------|------|-------------|
 | b30 | List\<[ChunithmBestScoreDTO](#chunithmbestscoredto)> | B30数据 |
-| r10 | List\<[ChunithmRecentScoreDTO](#chunithmrecentscoredto)> | R10数据 |
+| n20 | List\<[ChunithmBestScoreDTO](#chunithmbestscoredto)> | N20数据 |
 #### 示例
 
 ```json
 {
     "b30": [...],
-    "r10": [...]
+    "n20": [...]
 }
 ```
 
@@ -361,57 +361,6 @@
 }
 ```
 
-### ChunithmRecentScoreDTO
-
-#### 属性
-
-| 字段 | 类型 | 内容 |
-|-------|------|-------------|
-| timestamp | Long | 游玩时间戳（秒） |
-| track | Int | 游玩Track数 |
-| musicId | Int | 曲目唯一ID |
-| difficulty | String | 难度名称 |
-| score | Int | 得分 |
-| newRecord | Boolean | 是否新纪录 |
-| judgeCritical | Int | CRITICAL判定数 |
-| judgeJustice | Int | JUSTICE判定数 |
-| judgeAttack | Int | ATTACK判定数 |
-| judgeMiss | Int | MISS判定数 |
-| noteTap | String | Tap判定统计 |
-| noteHold | String | Hold判定统计 |
-| noteSlide | String | Slide判定统计 |
-| noteAir | String | Air判定统计 |
-| noteFlick | String | Flick判定统计 |
-| rankIndex | Int | 评级索引 |
-| clearStatus | String | 通关状态 |
-| judgeStatus | String | 判定评价 |
-| chainStatus | String | 连击状态 |
-#### 示例
-
-```json
-{
-    "timestamp": 1678901350,
-    "track": 2,
-    "musicId": 987,
-    "difficulty": "master",
-    "score": 1007500,
-    "newRecord": false,
-    "judgeCritical": 1150,
-    "judgeJustice": 45,
-    "judgeAttack": 8,
-    "judgeMiss": 2,
-    "noteTap": "",
-    "noteHold": "",
-    "noteSlide": "",
-    "noteAir": "",
-    "noteFlick": "",
-    "rankIndex": 5,
-    "clearStatus": "clear",
-    "judgeStatus": "fullcombo",
-    "chainStatus": ""
-}
-```
-
 ### ChunithmPlayerInfoDTO
 
 #### 属性
@@ -426,7 +375,7 @@
 | dan | Int | 段位等级 |
 | ribbon | Int | 缎带等级 |
 | rating | Double | 当前Rating值 |
-| maxRating | Double | 历史最高Rating |
+| maxRating | Double | 历史最高Rating（已弃用） |
 | rawOverpower | Double | OP值 |
 | percentOverpower | Double | OP百分比 |
 | lastPlayedDate | Long | 最后游玩时间戳 |
